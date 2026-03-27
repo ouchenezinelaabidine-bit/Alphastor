@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "email": "alpha@gmail.com",
+    "password": "$2a$10$dAPx56hwXDcKucaHJXveW.OUIF5kngc42p0uoJo/lwIgygyY66a9q",
+    "name": "المشرف العام",
+    "role": "admin",
+    "isActive": true,
+    "createdAt": "2026-03-14T17:53:13.544Z",
+    "lastLogin": "2026-03-23T16:30:12.675Z"
+  },
+  {
+    "id": 2,
+    "email": "zin@gmail.com",
+    "password": "$2a$10$VjWk9lVrCGb4/MBlDWRuEOEP00sPCYDVZJKCELFbOG4E979JUXXiO",
+    "name": "زين العابدين ",
+    "role": "admin",
+    "isActive": true,
+    "createdAt": "2026-03-14T18:04:22.290Z",
+    "lastLogin": "2026-03-14T18:29:17.461Z"
+  }
+]

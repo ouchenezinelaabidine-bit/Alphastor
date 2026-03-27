@@ -1,0 +1,62 @@
+<%- include('../partials/header', { title: 'لوحة التحكم', user: user, active: 'dashboard' }) %>
+
+<div class="page-header">
+    <h1 class="page-title">لوحة التحكم</h1>
+    <div>
+        <span style="color: #888;">آخر تحديث: <%= new Date().toLocaleDateString('ar-SA') %></span>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-eye"></i></div>
+        <div class="stat-info"><h3><%= stats.totalVisits.toLocaleString() %></h3><p>إجمالي الزيارات</p></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-user-friends"></i></div>
+        <div class="stat-info"><h3><%= stats.uniqueVisitors.toLocaleString() %></h3><p>زوار فريدون</p></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-box"></i></div>
+        <div class="stat-info"><h3><%= stats.totalProducts %></h3><p>المنتجات</p></div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon red"><i class="fas fa-shopping-cart"></i></div>
+        <div class="stat-info"><h3><%= stats.todayVisits %></h3><p>زيارات اليوم</p></div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+    <div class="card">
+        <div class="card-header"><i class="fas fa-chart-line"></i> نشاط آخر 7 أيام</div>
+        <div class="card-body">
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>التاريخ</th><th>عدد الزيارات</th></tr></thead>
+                    <tbody>
+                        <% recentStats.daily.forEach(([date, count]) => { %>
+                        <tr><td><%= date %></td><td><%= count %> زيارة</td></tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header"><i class="fas fa-calendar-alt"></i> إحصائيات شهرية</div>
+        <div class="card-body">
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>الشهر</th><th>عدد الزيارات</th></tr></thead>
+                    <tbody>
+                        <% recentStats.monthly.forEach(([month, count]) => { %>
+                        <tr><td><%= month %></td><td><%= count %> زيارة</td></tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

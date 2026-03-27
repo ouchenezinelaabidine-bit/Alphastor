@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكملات ألفا | Alpha Supplements</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-capsules"></i>
+                <div>مكملات <span>ألفا</span></div>
+            </div>
+
+            <div class="header-search">
+                <input type="text" class="search-input" id="searchInput" 
+                       placeholder="ابحث عن منتج..." 
+                       data-placeholder-ar="ابحث عن منتج..." 
+                       data-placeholder-en="Search for a product..."
+                       oninput="searchProducts(this.value)">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div class="header-actions">
+                <!-- زر الدخول الجديد -->
+                <a href="/admin/login" class="login-btn">
+                    <i class="fas fa-user-lock"></i>
+                    <span data-ar="دخول" data-en="Login">دخول</span>
+                </a>
+                
+                <div class="lang-switcher">
+                    <button class="lang-btn active" onclick="setLanguage('ar')" id="btn-ar">عربي</button>
+                    <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">EN</button>
+                </div>
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-ar="مكملات ألفا" data-en="Alpha Supplements">مكملات ألفا</h1>
+            <p data-ar="أفضل المكملات الغذائية الطبيعية لصحتك ولياقتك" data-en="Premium natural supplements for your health and fitness">أفضل المكملات الغذائية الطبيعية لصحتك ولياقتك</p>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-number" id="totalProducts">300+</span>
+            <div class="stat-label" data-ar="منتج" data-en="Products">منتج</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <div class="stat-label" data-ar="طبيعي" data-en="Natural">طبيعي</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" data-ar="توصيل" data-en="Delivery">توصيل</span>
+            <div class="stat-label" data-ar="كل بلدان الخليج" data-en="Gulf Countries">كل بلدان الخليج</div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products-container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-star"></i>
+                <span data-ar="منتجاتنا" data-en="Our Products">منتجاتنا</span>
+            </h2>
+            <p class="section-subtitle" data-ar="اكتشف مجموعتنا الواسعة من المكملات الغذائية" data-en="Discover our wide range of supplements">اكتشف مجموعتنا الواسعة من المكملات الغذائية</p>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <div class="no-results" id="noResults">
+            <i class="fas fa-search"></i>
+            <h3 data-ar="لا توجد نتائج" data-en="No Results Found">لا توجد نتائج</h3>
+            <p data-ar="جرب البحث بكلمات مختلفة" data-en="Try searching with different keywords">جرب البحث بكلمات مختلفة</p>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>
+                    <i class="fas fa-shopping-cart"></i>
+                    <span data-ar="سلة التسوق" data-en="Shopping Cart">سلة التسوق</span>
+                </h2>
+                <button class="close-btn" onclick="toggleCart()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="cartItems"></div>
+            <div class="phone-input-section">
+                <div class="branch-selection">
+                    <label class="branch-label" data-ar="🏪 اختر الفرع للطلب" data-en="🏪 Select Branch for Order">🏪 اختر الفرع للطلب</label>
+                    <div class="branch-options">
+                        <label class="branch-option">
+                            <input type="radio" name="branch" value="sohar" data-phone="96894291175" onchange="selectBranch(this)">
+                            <div class="branch-card">
+                                <div class="branch-icon">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                                <div class="branch-info">
+                                    <div class="branch-name" data-ar="فرع صحار" data-en="Sohar Branch">فرع صحار</div>
+                                    <div class="branch-phone-display">
+                                        <i class="fab fa-whatsapp"></i>
+                                        <span>+968 9429 1175</span>
+                                    </div>
+                                </div>
+                                <div class="branch-check">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                        </label>
+                        
+                        <label class="branch-option">
+                            <input type="radio" name="branch" value="muscat" data-phone="96879132434" onchange="selectBranch(this)">
+                            <div class="branch-card">
+                                <div class="branch-icon">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                                <div class="branch-info">
+                                    <div class="branch-name" data-ar="فرع مسقط" data-en="Muscat Branch">فرع مسقط</div>
+                                    <div class="branch-phone-display">
+                                        <i class="fab fa-whatsapp"></i>
+                                        <span>+968 7913 2434</span>
+                                    </div>
+                                </div>
+                                <div class="branch-check">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                        </label>
+                        
+                        <label class="branch-option">
+                            <input type="radio" name="branch" value="nizwa" data-phone="96893987973" onchange="selectBranch(this)">
+                            <div class="branch-card">
+                                <div class="branch-icon">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                                <div class="branch-info">
+                                    <div class="branch-name" data-ar="فرع نزوى" data-en="Nizwa Branch">فرع نزوى</div>
+                                    <div class="branch-phone-display">
+                                        <i class="fab fa-whatsapp"></i>
+                                        <span>+968 9398 7973</span>
+                                    </div>
+                                </div>
+                                <div class="branch-check">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="submit-order" id="submitBtn" onclick="submitOrder()" disabled>
+                    <span data-ar="إرسال الطلب عبر واتساب" data-en="Send Order via WhatsApp">إرسال الطلب عبر واتساب</span>
+                    <i class="fab fa-whatsapp" style="margin-right: 8px;"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <div class="success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <h2 data-ar="تم إرسال طلبك!" data-en="Order Sent!">تم إرسال طلبك!</h2>
+        <p data-ar="سنتواصل معك قريباً لتأكيد الطلب" data-en="We will contact you soon to confirm">سنتواصل معك قريباً لتأكيد الطلب</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-capsules"></i>
+                مكملات ألفا
+            </div>
+            <p>© 2026 Alpha Supplements - <span data-ar="جميع الحقوق محفوظة" data-en="All Rights Reserved">جميع الحقوق محفوظة</span></p>
+        </div>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>
